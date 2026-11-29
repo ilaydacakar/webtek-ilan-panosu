@@ -1,3 +1,4 @@
+import { ilanlariGetir } from "./veri.js";
 // app.js: ilanlar.json dosyasını okur, ilanları süzer ve başvuracaklarım listesini yönetir.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
@@ -94,14 +95,7 @@ function suz() {
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`Sunucu hatası (${yanit.status})`);
-    }
-
-    ilanlar = await yanit.json();
-
+    ilanlar = await ilanlariGetir(ADRES);
     suz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
