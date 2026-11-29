@@ -150,3 +150,30 @@ footer {
   border-top: 1px solid var(--kenarlik);
   color: #4b5563;
 }
+/* Adım 6: Süzgeç ve arama çubuğu */
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtreler > div {
+  flex: 1 1 220px;
+}
+
+.filtreler label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.filtreler select,
+.filtreler input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 1px solid hsl(var(--ton), 20%, 75%);
+  border-radius: 6px;
+  background-color: #fff;
+}
