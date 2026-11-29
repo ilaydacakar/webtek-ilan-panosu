@@ -1,12 +1,34 @@
-// app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
+// app.js: ilanlar.json dosyasını okur, ilanları süzer ve başvuracaklarım listesini yönetir.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+
+// localStorage'dan kayıtlı id dizisini güvenli şekilde okur.
+function listeyiYukle() {
+  try {
+    const kayitli = JSON.parse(localStorage.getItem(DEPO_ANAHTARI));
+    return Array.isArray(kayitli) ? kayitli.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+let basvuracaklarim = listeyiYukle();
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(basvuracaklarim));
+  sayaciGuncelle();
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +55,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const ekliMi = basvuracaklarim.includes(Number(ilan.id));
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.ekli = ekliMi ? "evet" : "hayir";
+  dugme.textContent = ekliMi ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -79,7 +108,26 @@ async function baslat() {
   }
 }
 
+// Olay delegasyonu: tüm kart düğmeleri için #ilanlar üzerinde tek dinleyici.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const kartOgesi = dugme.closest(".kart");
+  const id = Number(kartOgesi.dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((kayitliId) => kayitliId !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  suz();
+});
+
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
+sayaciGuncelle();
 baslat();

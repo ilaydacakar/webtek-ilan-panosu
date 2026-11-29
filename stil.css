@@ -177,3 +177,49 @@ footer {
   border-radius: 6px;
   background-color: #fff;
 }
+/* Adım 7: Başvuracaklarım sayacı ve kart düğmesi */
+.bolum-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#liste-sayisi {
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: hsl(var(--ton), 35%, 90%);
+  color: hsl(var(--ton), 60%, 25%);
+}
+
+.kart {
+  display: flex;
+  flex-direction: column;
+}
+
+.basvur {
+  margin-top: auto;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid hsl(var(--ton), 55%, 35%);
+  border-radius: 6px;
+  background-color: hsl(var(--ton), 55%, 35%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.basvur:hover {
+  background-color: hsl(var(--ton), 55%, 28%);
+}
+
+.basvur[data-ekli="evet"] {
+  background-color: transparent;
+  color: hsl(var(--ton), 55%, 32%);
+}
+
+.basvur[data-ekli="evet"]:hover {
+  background-color: hsl(var(--ton), 35%, 93%);
+}
